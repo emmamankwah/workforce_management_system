@@ -14,50 +14,48 @@
     <button type="button" class="btn-amber" data-modal-open="position-modal">+ Add position</button>
 </div>
 
-<div class="content-grid">
-    {{-- Positions table --}}
-    <div class="card" style="grid-column: 1 / -1;">
-        <div class="card-head">
-            <h2>Defined positions <span class="count-pill">{{ $positions->count() }}</span></h2>
-            <span class="head-note">Grouped by primary unit &amp; staff category</span>
-        </div>
-        <div class="table-wrap">
-            <table class="data-table">
-                <thead>
+{{-- Positions table --}}
+<div class="card">
+    <div class="card-head">
+        <h2>Defined positions <span class="count-pill">{{ $positions->count() }}</span></h2>
+        <span class="head-note">Grouped by primary unit &amp; staff category</span>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Position title</th>
+                    <th>Default unit</th>
+                    <th>Staff category</th>
+                    <th>Assigned staff</th>
+                    <th class="col-actions">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($positions as $pos)
                     <tr>
-                        <th>Position title</th>
-                        <th>Default unit</th>
-                        <th>Staff category</th>
-                        <th>Assigned staff</th>
-                        <th class="col-actions">Action</th>
+                        <td>
+                            <div class="cell-primary">{{ $pos->title }}</div>
+                            <div class="cell-sub">{{ $pos->code }}</div>
+                        </td>
+                        <td>{{ $pos->unit }}</td>
+                        <td><span class="rt-mode">{{ $pos->category }}</span></td>
+                        <td class="cell-mono">{{ $pos->assigned_count }}</td>
+                        <td class="col-actions">
+                            <button
+                                type="button"
+                                class="table-link-btn"
+                                data-modal-open="position-modal"
+                                data-pos-edit-title="{{ $pos->title }}"
+                                data-pos-edit-code="{{ $pos->code }}"
+                                data-pos-edit-unit="{{ $pos->unit }}"
+                                data-pos-edit-category="{{ $pos->category }}"
+                            >Edit</button>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    @foreach ($positions as $pos)
-                        <tr>
-                            <td>
-                                <div class="cell-primary">{{ $pos->title }}</div>
-                                <div class="cell-sub">{{ $pos->code }}</div>
-                            </td>
-                            <td>{{ $pos->unit }}</td>
-                            <td><span class="rt-mode">{{ $pos->category }}</span></td>
-                            <td class="cell-mono">{{ $pos->assigned_count }}</td>
-                            <td class="col-actions">
-                                <button
-                                    type="button"
-                                    class="table-link-btn"
-                                    data-modal-open="position-modal"
-                                    data-pos-edit-title="{{ $pos->title }}"
-                                    data-pos-edit-code="{{ $pos->code }}"
-                                    data-pos-edit-unit="{{ $pos->unit }}"
-                                    data-pos-edit-category="{{ $pos->category }}"
-                                >Edit</button>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+                @endforeach
+            </tbody>
+        </table>
     </div>
 </div>
 
