@@ -2,6 +2,7 @@
 @extends('layouts.app')
 
 @section('title', 'Admin Dashboard')
+@section('role', 'admin')
 
 @section('content')
 
@@ -15,7 +16,10 @@
                 <h1 class="admin-hero-title">Workforce overview</h1>
                 <p class="admin-hero-sub">Live summary of all staff records across EN.AR Limited.</p>
             </div>
-            <a href="#" class="btn-amber">+ Add staff</a>
+            <div class="hero-actions">
+                <a href="{{ route('leave.approvals') }}" class="btn-hero-ghost">Review leave</a>
+                <a href="{{ route('staff.create') }}" class="btn-amber">+ Add staff</a>
+            </div>
         </div>
         <div class="admin-hero-chips">
             <div class="ah-chip"><span class="k">Departments</span><span class="v">{{ $byDepartment->count() }}</span></div>
@@ -26,7 +30,7 @@
 </div>
 
 {{-- ========== KEY STATS ========== --}}
-<div class="stat-row">
+<div class="stat-row four">
     <div class="stat-card">
         <div class="stat-ic navy">Σ</div>
         <div>
@@ -68,6 +72,7 @@
     <div class="card">
         <div class="card-head">
             <h2>Employment status</h2>
+            <a href="{{ route('staff.index') }}">Directory</a>
         </div>
         <div class="donut-wrap">
             @php
@@ -92,6 +97,7 @@
     <div class="card">
         <div class="card-head">
             <h2>Headcount by department</h2>
+            <a href="{{ route('units.index') }}">Manage units</a>
         </div>
         <div class="breakdown-body">
             @forelse ($byDepartment as $row)
@@ -139,6 +145,7 @@
     <div class="card">
         <div class="card-head">
             <h2>Headcount by category</h2>
+            <a href="{{ route('positions.index') }}">Positions</a>
         </div>
         <div class="breakdown-body">
             @forelse ($byCategory as $row)
@@ -163,11 +170,11 @@
 <div class="card">
     <div class="card-head">
         <h2>Recently added staff</h2>
-        <a href="#">View all</a>
+        <a href="{{ route('staff.index') }}">View all</a>
     </div>
     <div class="recent-table">
         @forelse ($recentStaff as $staff)
-            <div class="rt-row">
+            <a href="{{ route('staff.show', ['id' => $staff->id ?? 1]) }}" class="rt-row rt-row-link">
                 <div class="rt-id">
                     <div class="rt-avatar">{{ ucfirst(substr($staff->first_name, 0, 1)) }}{{ ucfirst(substr($staff->last_name, 0, 1)) }}</div>
                     <div>
@@ -176,10 +183,10 @@
                     </div>
                 </div>
                 <div class="rt-right">
-                    <span class="status-pill {{ strtolower($staff->employment_status) }}">{{ $staff->employment_status }}</span>
+                    <span class="status-pill {{ str_replace(' ', '-', strtolower($staff->employment_status)) }}">{{ $staff->employment_status }}</span>
                     <span class="rt-mode">{{ $staff->work_mode }}</span>
                 </div>
-            </div>
+            </a>
         @empty
             <div class="empty-state">
                 <div class="empty-icon">◫</div>

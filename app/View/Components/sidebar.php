@@ -8,12 +8,42 @@ use Illuminate\View\Component;
 
 class sidebar extends Component
 {
+    public string $role;
+
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public function __construct(?string $role = null)
     {
-        //
+        $this->role = $role ?: $this->detectRole();
+    }
+
+    protected function detectRole(): string
+    {
+        $request = request();
+
+        $queryRole = $request->query('as');
+        if (in_array($queryRole, ['admin', 'hr', 'headunit', 'staff'], true)) {
+            return $queryRole;
+        }
+
+        if ($request->routeIs('dashboard.admin')) {
+            return 'admin';
+        }
+        if ($request->routeIs('dashboard.hr')) {
+            return 'hr';
+        }
+        if ($request->routeIs('dashboard.headunit')) {
+            return 'headunit';
+        }
+        if ($request->routeIs('dashboard.staff', 'leave.index', 'leave.create', 'profile.edit')) {
+            return 'staff';
+        }
+        if ($request->routeIs('staff.*', 'units.*', 'positions.*', 'leave.approvals')) {
+            return session('preview_role', 'admin');
+        }
+
+        return session('preview_role', 'staff');
     }
 
     /**

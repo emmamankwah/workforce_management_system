@@ -11,8 +11,29 @@
 </head>
 <body>
     <div class="dashboard">
-        <x-sidebar />
+        <x-sidebar :role="trim($__env->yieldContent('role')) ?: null" />
         <main class="dashboard-main">
+            @if (session('status'))
+                <div class="flash-banner is-ok" role="status">
+                    <span>{{ session('status') }}</span>
+                    <button type="button" class="flash-close" aria-label="Dismiss notice">&times;</button>
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="flash-banner is-error" role="alert">
+                    <div>
+                        <strong>Please check the highlighted fields:</strong>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    <button type="button" class="flash-close" aria-label="Dismiss error">&times;</button>
+                </div>
+            @endif
+
             @yield('content')
         </main>
     </div>

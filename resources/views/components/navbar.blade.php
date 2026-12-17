@@ -33,11 +33,10 @@
 
         <div class="nav-menu" id="nav-menu">
             <nav class="navlinks">
-                <a href="#how">How it works</a>
-                <a href="#features">About us</a>
-                <a href="#solutions">Our solutions</a>
-                <a href="#team">Our team</a>
-                <a href="#contact">Contact us</a>
+                <a href="/#how">How it works</a>
+                <a href="/#modules">Modules</a>
+                <a href="/#roles">Role workspaces</a>
+                <a href="{{ route('dashboard.admin') }}">Live preview</a>
             </nav>
 
             <div class="nav-right">

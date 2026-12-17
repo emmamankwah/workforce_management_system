@@ -69,7 +69,7 @@
             </form>
 
             <div class="otp-actions">
-                <p class="otp-hint">Code expires in a fewminutes.</p>
+                <p class="otp-hint">Code expires in a few minutes.</p>
                 <form method="POST" action="{{ route('otp.resend') }}" class="otp-resend-form">
                     @csrf
                     <button type="submit" class="field-link otp-resend-btn">Resend code</button>

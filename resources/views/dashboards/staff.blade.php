@@ -2,6 +2,7 @@
 @extends('layouts.app')
 
 @section('title', 'My Dashboard')
+@section('role', 'staff')
 
 @section('content')
 
